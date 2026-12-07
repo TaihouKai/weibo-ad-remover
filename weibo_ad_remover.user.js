@@ -1,12 +1,12 @@
 // ==UserScript==
 // @name         微博广告去质器
 // @namespace    http://tampermonkey.net/
-// @version      2.0
+// @version      2.1
 // @description  去除微博网页版广告（从数据源移除，后续微博会自动补位，不留空白）
 // @author       TaihouKai
 // @match        https://weibo.com/*
-// @updateURL    https://raw.githubusercontent.com/TaihouKai/weibo-ad-remover/main/weibo_ad_remover.js?a=1
-// @downloadURL  https://raw.githubusercontent.com/TaihouKai/weibo-ad-remover/main/weibo_ad_remover.js?a=1
+// @updateURL    https://raw.githubusercontent.com/TaihouKai/weibo-ad-remover/main/weibo_ad_remover.user.js
+// @downloadURL  https://raw.githubusercontent.com/TaihouKai/weibo-ad-remover/main/weibo_ad_remover.user.js
 // @grant        none
 // @run-at       document-end
 // ==/UserScript==
