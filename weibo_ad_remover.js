@@ -18,7 +18,7 @@
     // 直接 element.remove() 只会删掉 DOM，位置缓存还在，于是留下一块空白。
     // 正确做法是从 Vue 的响应式数据数组里删掉广告条目，让虚拟列表自己重新排版。
 
-    const AD_KEYWORDS = ['荐读', '推荐'];
+    const AD_KEYWORDS = ['荐读', '推荐', '自主创作'];
 
     // 根据数据字段判断是否广告
     function isAdData(item) {
