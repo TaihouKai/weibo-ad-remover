@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         微博广告去质器
 // @namespace    http://tampermonkey.net/
-// @version      2.1
+// @version      2.2
 // @description  去除微博网页版广告（从数据源移除，后续微博会自动补位，不留空白）
 // @author       TaihouKai
 // @match        https://weibo.com/*
@@ -20,6 +20,10 @@
 
     const AD_KEYWORDS = ['荐读', '推荐', '自主创作'];
 
+    // “XXX 关注了”这类由关注的人带出来的推荐微博（卡片顶部标题栏）
+    const FOLLOWED_BY_RE = /^\S.{0,40}\s关注了$/;
+    const isFollowedByText = (text) => typeof text === 'string' && FOLLOWED_BY_RE.test(text.trim());
+
     // 根据数据字段判断是否广告
     function isAdData(item) {
         if (!item || typeof item !== 'object') return false;
@@ -27,14 +31,16 @@
             item.isAd === true ||
             !!item.promotion ||
             item.readtimetype === 'adMblog' ||
-            (typeof item.mark === 'string' && item.mark.includes('mark_ad'));
+            (typeof item.mark === 'string' && item.mark.includes('mark_ad')) ||
+            isFollowedByText(item.title && item.title.text);
     }
 
     // 根据渲染出来的文字判断（兜底，沿用原脚本逻辑）
     function hasAdText(el) {
         if (!el) return false;
         for (const div of el.querySelectorAll('div')) {
-            if (AD_KEYWORDS.includes(div.textContent.trim())) return true;
+            const text = div.textContent.trim();
+            if (AD_KEYWORDS.includes(text) || isFollowedByText(text)) return true;
         }
         return false;
     }
