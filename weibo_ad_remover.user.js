@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         微博广告去质器
 // @namespace    http://tampermonkey.net/
-// @version      2.2
+// @version      2.3
 // @description  去除微博网页版广告（从数据源移除，后续微博会自动补位，不留空白）
 // @author       TaihouKai
 // @match        https://weibo.com/*
